@@ -1,7 +1,8 @@
 import js from '@eslint/js';
 import unocss from '@unocss/eslint-config/flat';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
-import prettier from 'eslint-plugin-prettier/recommended';
+import eslintConfigPrettier from 'eslint-config-prettier';
+import prettierPlugin from 'eslint-plugin-prettier';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { globalIgnores } from 'eslint/config';
@@ -16,9 +17,9 @@ export default tseslint.config([
       tseslint.configs.recommended,
       react.configs.flat.recommended,
       react.configs.flat['jsx-runtime'],
-      reactHooks.configs['recommended-latest'],
+      reactHooks.configs.flat['recommended-latest'],
       jsxA11y.flatConfigs.recommended,
-      prettier,
+      eslintConfigPrettier,
       unocss,
     ],
     files: ['**/*.{ts,tsx}'],
@@ -26,7 +27,11 @@ export default tseslint.config([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+    plugins: {
+      prettier: prettierPlugin,
+    },
     rules: {
+      'prettier/prettier': 'error',
       'react/self-closing-comp': 'error',
       'react/prop-types': 'off',
       'react-hooks/rules-of-hooks': 'error',

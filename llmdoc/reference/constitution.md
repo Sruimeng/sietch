@@ -1,228 +1,308 @@
 ---
 id: constitution
 type: reference
-related_ids: [doc-standard, system-overview, index]
+related_ids: [doc-standard, style-hemingway]
 ---
 
-# 📜 Constitution - React Router v7 Template 项目宪法
+# Constitution - React Template SPA
 
-> **项目名称**: react-router-v7-template  
-> **类型**: React Router v7 + React 19 模板仓库  
-> **状态**: ✅ 已清理完成，可用于新项目
+> **Template Type**: React Router v7 SPA
+> **Architecture**: Zero Bureaucracy
+> **Status**: ✅ Production Ready
 
-## 1. 项目定位
-
-```
-TYPE: Template Repository
-PURPOSE: 提供可复用的 React Router v7 项目起始结构
-TARGET: 快速启动新的 SSR/SPA 混合应用
-FEATURES:
-  - 服务端渲染 (SSR)
-  - 国际化 (7 种语言)
-  - 主题切换
-  - 状态管理 (Zustand)
-  - 表单验证 (Zod + React Hook Form)
-```
-
-## 2. 技术栈规范
-
-### 2.1 核心依赖
-
-| 类别 | 选型 | 版本 |
-|------|------|------|
-| **框架** | React | ^19.0.0 |
-| **路由** | React Router | ^7.6.2 |
-| **构建工具** | Vite | ^6.3.5 |
-| **语言** | TypeScript | ^5.8.3 |
-| **样式** | UnoCSS | ^66.2.0 |
-| **状态管理** | Zustand | ^5.0.3 |
-| **国际化** | i18next + remix-i18next | ^24.2.1 |
-| **表单** | React Hook Form + Zod | ^7.54.2 |
-| **主题** | remix-themes | ^2.0.1 |
-
-### 2.2 开发工具
-
-| 工具 | 版本 | 用途 |
-|------|------|------|
-| ESLint | ^9.23.0 | 代码检查 |
-| Prettier | ^3.3.3 | 代码格式化 |
-| Stylelint | ^16.14.1 | 样式检查 |
-| Husky | ^9.1.7 | Git Hooks |
-| pnpm | 9.6.0 | 包管理器 |
-
-## 3. 目录结构规范
-
-```
-react-router-v7-template/
-├── app/                        # 应用源代码 (React Router v7 约定)
-│   ├── entry.client.tsx        # 客户端入口
-│   ├── entry.server.tsx        # 服务端入口 (SSR)
-│   ├── root.tsx                # 根组件 (Layout)
-│   ├── root.css                # 全局样式
-│   ├── routes.ts               # 路由配置
-│   │
-│   ├── .server/                # 服务端专用代码
-│   ├── components/             # 可复用组件
-│   ├── constants/              # 常量配置
-│   ├── hooks/                  # 自定义 Hooks
-│   ├── locales/                # 国际化资源
-│   ├── routes/                 # 路由页面
-│   ├── store/                  # Zustand 状态管理
-│   └── utils/                  # 工具函数
-│
-├── llmdoc/                     # LLM 文档中心
-├── public/                     # 静态资源
-├── package.json                # 依赖配置
-├── vite.config.ts              # Vite 配置
-├── uno.config.ts               # UnoCSS 配置
-└── README.md                   # 项目说明
-```
-
-## 4. 编码规范
-
-### 4.1 命名约定
-
-```
-RULE: File Naming
-  - 组件文件: kebab-case (e.g., error-boundary.tsx, canonical.tsx)
-  - 工具文件: kebab-case (e.g., cookie.ts, storage.ts)
-  - Hook 文件: camelCase (e.g., debounce.ts, navigate.ts)
-  - 常量文件: kebab-case (e.g., env.ts, service.ts)
-
-RULE: Variable Naming
-  - 组件: PascalCase (e.g., ErrorBoundary, Header)
-  - 函数/变量: camelCase (e.g., useNavigateWithQuery)
-  - 常量: UPPER_SNAKE_CASE (e.g., CDNBaseURL, ApiURL)
-  - 类型/接口: PascalCase (e.g., RequestState, Period)
-```
-
-### 4.2 组件规范
+## 1. Tech Stack
 
 ```typescript
-// ✅ 正确：函数组件 + TypeScript
-interface ButtonProps {
-  label: string;
-  onClick: () => void;
-  variant?: 'primary' | 'secondary';
-}
-
-export function Button({ label, onClick, variant = 'primary' }: ButtonProps) {
-  return (
-    <button className={`btn btn-${variant}`} onClick={onClick}>
-      {label}
-    </button>
-  );
+interface TechStack {
+  framework: "React 19.0.0";
+  router: "React Router 7.6.2";
+  bundler: "Vite 7.3.1";
+  language: "TypeScript 5.8.3";
+  styles: "UnoCSS 66.2.0";
+  state: "Zustand 5.0.3";
+  i18n: "i18next 25.7.3";
+  forms: "React Hook Form 7.54.2 + Zod 4.3.5";
 }
 ```
 
-### 4.3 状态管理规范
+## 2. Directory Structure
+
+```
+app/
+├── entry.client.tsx     # Client bootstrap
+├── entry.server.tsx     # Server bootstrap (SPA mode)
+├── root.tsx             # Root layout
+├── routes.ts            # Route config
+├── components/          # Reusable UI
+├── hooks/               # Custom hooks
+├── store/               # Zustand stores
+├── utils/               # Pure functions
+├── constants/           # Config & env
+└── locales/             # i18n JSON files
+```
+
+## 3. Naming Conventions
 
 ```typescript
-// ✅ 正确：Zustand Store 结构
-interface StoreState {
-  // 状态
+// Files
+"kebab-case.tsx"         // Components, utils
+"camelCase.ts"           // Hooks (e.g., debounce.ts, navigate.ts)
+
+// Code
+PascalCase               // Components, Types, Interfaces
+camelCase                // Functions, variables
+UPPER_SNAKE_CASE         // Constants (CDNBaseURL, ApiURL)
+```
+
+## 4. Module Boundaries
+
+```typescript
+// routes/ - Route components ONLY
+export default function Route() {
+  const data = useLoaderData<typeof loader>();
+  return <View data={data} />;
+}
+
+// components/ - UI primitives (NO business logic)
+export function Button({ onClick, children }: ButtonProps) {
+  return <button onClick={onClick}>{children}</button>;
+}
+
+// hooks/ - Stateful logic extraction
+export function useDebounce<T>(value: T, delay: number): T {
+  const [debounced, setDebounced] = useState(value);
+  // ...
+}
+
+// store/ - Global state (NOT derived state)
+interface CounterStore {
   count: number;
-  // 动作
   increment: () => void;
-  reset: () => void;
 }
 
-const useStore = create<StoreState>((set) => ({
-  count: 0,
-  increment: () => set((state) => ({ count: state.count + 1 })),
-  reset: () => set({ count: 0 }),
-}));
+// utils/ - Pure functions (NO side effects)
+export function formatDate(date: Date): string {
+  return dayjs(date).format('YYYY-MM-DD');
+}
 ```
 
-### 4.4 路由规范 (React Router v7)
+## 5. TypeScript Rules
 
 ```typescript
-// app/routes.ts - 文件路由配置
-import { type RouteConfig, index, route } from "@react-router/dev/routes";
+// tsconfig.json enforced
+interface CompilerRules {
+  strict: true;
+  noUnusedLocals: true;
+  noUnusedParameters: true;
+  noFallthroughCasesInSwitch: true;
+  forceConsistentCasingInFileNames: true;
+}
 
+// Type-first design
+interface User {
+  id: number;
+  name: string;
+}
+
+// NO implicit any
+type Callback = (data: unknown) => void;  // ✅
+const callback = (data) => {};            // ❌
+```
+
+## 6. React Router v7 Patterns
+
+```typescript
+// routes.ts - Centralized routing
 export default [
   index("routes/_index/route.tsx"),
-  route("api/set-locale", "routes/api.set-locale/route.tsx"),
-  route("api/set-theme", "routes/api.set-theme/route.tsx"),
+  route("about", "routes/about/route.tsx"),
   route("*", "routes/404/route.tsx"),
 ] satisfies RouteConfig;
+
+// Route file structure
+export async function loader({ request }: LoaderFunctionArgs) {
+  return json({ data: await fetchData() });
+}
+
+export default function Route() {
+  const { data } = useLoaderData<typeof loader>();
+  return <Component data={data} />;
+}
 ```
 
-## 5. 文档驱动开发 (Doc-Driven)
+## 7. State Management Protocol
 
+```typescript
+// Zustand - Flat stores (NO nested objects)
+interface ThemeStore {
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
+}
+
+const useThemeStore = create<ThemeStore>((set) => ({
+  theme: getSystemTheme(),
+  setTheme: (theme) => set({ theme }),
+}));
+
+// NO derived state in store
+// ❌ WRONG
+interface BadStore {
+  count: number;
+  doubled: number;  // Derived from count
+}
+
+// ✅ CORRECT
+const doubled = count * 2;  // Compute in component
 ```
-PRINCIPLE: 文档先于代码
-  1. 在 llmdoc/reference/ 定义规范
-  2. 在 llmdoc/architecture/ 设计架构
-  3. 在 llmdoc/guides/ 编写开发指南
-  4. 然后才编写代码
 
-WORKFLOW:
-  READ llmdoc/reference/constitution.md
-  → DESIGN in llmdoc/architecture/
-  → IMPLEMENT code
-  → UPDATE llmdoc/guides/
+## 8. Styling Rules
+
+```typescript
+// UnoCSS atomic classes
+<div className="flex items-center gap-4 p-4" />
+
+// NO inline styles (except dynamic values)
+<div style={{ width: `${progress}%` }} />  // ✅
+<div style={{ display: 'flex' }} />        // ❌
 ```
 
-## 6. 国际化规范
+## 9. Max Nesting Depth: 3
 
+```typescript
+// ✅ CORRECT (depth: 2)
+if (user) {
+  if (user.isAdmin) {
+    return <AdminPanel />;
+  }
+}
+
+// ❌ WRONG (depth: 4)
+if (a) {
+  if (b) {
+    if (c) {
+      if (d) {  // TOO DEEP
+        return x;
+      }
+    }
+  }
+}
+
+// ✅ REFACTOR with early return
+if (!a) return null;
+if (!b) return null;
+if (!c) return null;
+return x;
 ```
-SUPPORTED_LANGUAGES:
-  - en (English) - 默认
-  - zh (中文)
-  - ja (日本語)
-  - ko (한국어)
-  - es (Español)
-  - pt (Português)
-  - ru (Русский)
 
-FILE_STRUCTURE:
-  app/locales/{lang}/
-    ├── common.json      # 通用文本
-    └── error-toast.json # 错误提示
+## 10. ESLint Enforced Rules
 
-USAGE:
-  import { useTranslation } from 'react-i18next';
+```javascript
+// eslint.config.js
+{
+  'spaced-comment': 'error',                       // Force space after //
+  '@typescript-eslint/no-explicit-any': 'warn',    // Avoid any
+  '@typescript-eslint/consistent-type-imports': 'error',  // type imports
+  'react-hooks/rules-of-hooks': 'error',
+  'react/self-closing-comp': 'error',
+}
+```
+
+## ⛔ Forbidden Patterns
+
+```typescript
+// 🚫 NO Bureaucratic Naming
+AbstractManagerImpl           // ❌
+FactoryProviderService        // ❌
+button.tsx                    // ✅
+
+// 🚫 NO any type
+const data: any = {};         // ❌
+const data: unknown = {};     // ✅
+
+// 🚫 NO deep nesting (>3 levels)
+if (a) {
+  if (b) {
+    if (c) {
+      if (d) { /* ... */ }    // ❌
+    }
+  }
+}
+
+// 🚫 NO hardcoded config
+const API = "https://...";    // ❌
+const API = import.meta.env.VITE_API_URL;  // ✅
+
+// 🚫 NO fetch in components
+export default function Route() {
+  const [data, setData] = useState();
+  useEffect(() => {
+    fetch('/api/data');       // ❌
+  }, []);
+}
+// USE loader instead ✅
+
+// 🚫 NO derived state in Zustand
+interface Store {
+  count: number;
+  doubled: number;            // ❌
+}
+
+// 🚫 NO skipping TypeScript errors
+// @ts-ignore                 // ❌
+// @ts-expect-error with reason  // ✅ (rare cases)
+
+// 🚫 NO var keyword
+var x = 1;                    // ❌
+const x = 1;                  // ✅
+
+// 🚫 NO comments explaining WHAT
+// Loop through items          // ❌
+items.map(...)                // ✅ (code is self-explanatory)
+
+// 🚫 NO Manager/Factory/Abstract suffixes
+class UserManager {}          // ❌
+class UserRepository {}       // ✅
+```
+
+## 11. Config Management
+
+```typescript
+// constants/env.ts - Single source of truth
+export const CDNBaseURL = import.meta.env.VITE_CDN_BASE_URL;
+export const ApiURL = import.meta.env.VITE_API_URL;
+
+// NO magic values in code
+fetch(`${ApiURL}/users`);     // ✅
+fetch('https://api.../users'); // ❌
+```
+
+## 12. i18n Protocol
+
+```typescript
+// Supported locales
+type Locale = 'en' | 'zh' | 'ja' | 'ko' | 'es' | 'pt' | 'ru';
+
+// Usage
+import { useTranslation } from 'react-i18next';
+
+function Component() {
   const { t } = useTranslation();
-  t('common.key')
+  return <h1>{t('common.welcome')}</h1>;
+}
 ```
 
-## ⛔ 禁止事项 (Do NOTs)
-
-- 🚫 **不要**使用 `any` 类型，必须定义明确的类型
-- 🚫 **不要**在组件中直接调用 API，使用 loader/action
-- 🚫 **不要**使用 `var`，使用 `const` 或 `let`
-- 🚫 **不要**在没有文档的情况下添加新功能
-- 🚫 **不要**硬编码配置值，使用环境变量或配置文件
-- 🚫 **不要**忽略 TypeScript 错误，必须修复
-- 🚫 **不要**在 Store 中存储可派生的状态
-- 🚫 **不要**跳过 loader/action 直接在组件中 fetch
-- 🚫 **不要**添加业务特定代码到模板中
-
-## 7. 版本控制规范
-
-### 7.1 Commit Message 格式
+## 13. Doc-Driven Development
 
 ```
-TYPE(scope): description
-
-TYPE:
-  - feat: 新功能
-  - fix: 修复 bug
-  - docs: 文档更新
-  - style: 代码格式 (不影响功能)
-  - refactor: 重构
-  - test: 测试相关
-  - chore: 构建/工具相关
-
-EXAMPLE:
-  feat(auth): add login component
-  fix(api): handle network timeout
-  docs(readme): update installation guide
+WORKFLOW:
+1. READ llmdoc/reference/constitution.md (this file)
+2. READ llmdoc/reference/style-hemingway.md
+3. DESIGN in llmdoc/architecture/
+4. IMPLEMENT code
+5. UPDATE llmdoc/guides/
 ```
 
-## 8. 相关文档
+## 14. Related Docs
 
-- 文档规范: [doc-standard.md](../guides/doc-standard.md)
-- 系统概览: [system-overview.md](../architecture/system-overview.md)
-- 技术债务: [technical-debt.md](./technical-debt.md)
+- Style Guide: [style-hemingway.md](./style-hemingway.md)
+- Doc Standard: [doc-standard.md](../guides/doc-standard.md)

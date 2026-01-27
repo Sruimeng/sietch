@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { createStore, useStore, type StateCreator } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
 import { useShallow } from 'zustand/shallow';
@@ -30,28 +30,25 @@ export const create = <T extends Record<string, any>, U extends T>(
   } & Partial<T>;
 
   const Provider: React.FC<Props> = ({ children, ...state }) => {
-    const storeRef = useRef<Ref<T, U> | null>(null);
-
-    if (!storeRef.current) {
-      if (globalThis.window) {
-        if (globalThis.window[symbol]) {
-          storeRef.current = globalThis.window[symbol];
-        } else {
-          storeRef.current = createThisStore(state as unknown as Partial<T>, store);
-          globalThis.window[symbol] = storeRef.current;
-        }
-      } else {
-        storeRef.current = createThisStore(state as unknown as Partial<T>, store);
+    const isBrowser = typeof window !== 'undefined';
+    const [storeInstance] = useState<Ref<T, U>>(() => {
+      if (isBrowser) {
+        const existingStore = window[symbol];
+        if (existingStore) return existingStore;
       }
-    }
-    // 在客户端 支持热更新
-    if (globalThis.window) {
-      if (globalThis.window[symbol]) {
-        globalThis.window[symbol].setState(state);
-      }
-    }
+      return createThisStore(state as unknown as Partial<T>, store);
+    });
 
-    return <StoreContext.Provider value={storeRef.current}>{children}</StoreContext.Provider>;
+    useEffect(() => {
+      if (!isBrowser) return;
+      if (!window[symbol]) {
+        window[symbol] = storeInstance;
+        return;
+      }
+      window[symbol].setState(state);
+    }, [isBrowser, state, storeInstance]);
+
+    return <StoreContext.Provider value={storeInstance}>{children}</StoreContext.Provider>;
   };
 
   function useThisStore(): U;

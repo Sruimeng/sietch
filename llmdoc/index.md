@@ -1,118 +1,165 @@
 ---
 id: index
 type: overview
-related_ids: [constitution, system-overview, doc-standard, technical-debt]
+related_ids: [constitution, style-hemingway, system-overview, doc-standard]
 ---
 
-# 📚 React Router v7 Template 文档中心
+# LLMDoc - React Template SPA
 
-> **项目名称**: react-router-v7-template  
-> **类型**: React Router v7 + React 19 模板仓库  
-> **状态**: ✅ 已清理完成，可用于新项目
+> **Template**: React Router v7 + React 19 SPA
+> **Status**: ✅ Production Ready
+> **Philosophy**: High Signal, Low Noise
 
-## 🗂️ 文档导航
+## ⚡ Start Here
 
-### 📐 架构文档 (Architecture)
+**MANDATORY READS** (The Constitution):
+1. **[`constitution.md`](./reference/constitution.md)** - Project law. Tech stack, naming conventions, forbidden patterns.
+2. **[`style-hemingway.md`](./reference/style-hemingway.md)** - Code style law. Iceberg principle, zero fluff.
 
-| 文档 | 描述 |
-|------|------|
-| [`system-overview.md`](./architecture/system-overview.md) | 系统架构概览与模块职责 |
+**Skip these, break the build.**
 
-### 📖 开发指南 (Guides)
+---
 
-| 文档 | 描述 |
-|------|------|
-| [`doc-standard.md`](./guides/doc-standard.md) | LLMDoc 文档规范 |
+## 📐 Architecture
 
-### 📋 参考规范 (Reference)
+| Doc | Description |
+|-----|-------------|
+| [`system-overview.md`](./architecture/system-overview.md) | System architecture, data flow, module boundaries, extension points. |
 
-| 文档 | 描述 |
-|------|------|
-| [`constitution.md`](./reference/constitution.md) | 项目宪法 - 编码规范与技术栈 |
-| [`technical-debt.md`](./reference/technical-debt.md) | 🏥 技术债务报告 - 已清理完成 |
+---
 
-## 🏗️ 项目结构
+## 📖 Guides
+
+| Doc | Description |
+|-----|-------------|
+| [`doc-standard.md`](./guides/doc-standard.md) | LLMDoc spec. Frontmatter schema, type-first protocol, pseudocode > prose. |
+
+---
+
+## 📋 Reference
+
+| Doc | Description |
+|-----|-------------|
+| **[`constitution.md`](./reference/constitution.md)** | **Project constitution. Tech stack, directory rules, TypeScript constraints, ESLint config.** |
+| **[`style-hemingway.md`](./reference/style-hemingway.md)** | **Coding style. No "what" comments, max nesting depth 3, early returns, type-first.** |
+| [`tech-stack.md`](./reference/tech-stack.md) | Dependency versions, Vite config, build commands, chunk splitting strategy. |
+| [`data-models.md`](./reference/data-models.md) | Type definitions. Theme, locale, storage layer, Zustand factory patterns. |
+| [`shared-utilities.md`](./reference/shared-utilities.md) | Utility functions. Storage API, hooks (debounce, loading, theme), video parsers. |
+| [`technical-debt.md`](./reference/technical-debt.md) | Debt report. Tripo GameHub cleanup completed 2026-01-07. |
+
+---
+
+## 🗂️ Project Structure
 
 ```
-react-router-v7-template/
-├── app/                        # 应用源代码
-│   ├── entry.client.tsx        # 客户端入口
-│   ├── entry.server.tsx        # 服务端入口
-│   ├── root.tsx                # 根组件
-│   ├── root.css                # 全局样式
-│   ├── routes.ts               # 路由配置
-│   ├── .server/                # 服务端专用代码
-│   ├── components/             # 可复用组件
-│   ├── constants/              # 常量配置
-│   ├── hooks/                  # 自定义 Hooks
-│   ├── locales/                # 国际化 (7 种语言)
-│   ├── routes/                 # 路由页面
-│   ├── store/                  # Zustand 状态管理
-│   └── utils/                  # 工具函数
-├── llmdoc/                     # LLM 文档中心
-├── package.json                # 依赖配置
-├── vite.config.ts              # Vite 配置
-├── uno.config.ts               # UnoCSS 配置
-└── README.md                   # 项目说明
+react-template-spa/
+├── app/
+│   ├── entry.client.tsx        # Client bootstrap
+│   ├── entry.server.tsx        # Server bootstrap (CSR mode)
+│   ├── root.tsx                # Root layout (theme + i18n)
+│   ├── routes.ts               # Route config
+│   ├── components/             # UI primitives (NO logic)
+│   ├── hooks/                  # Custom hooks (theme, debounce, request)
+│   ├── store/                  # Zustand stores (flat, NO derived state)
+│   ├── utils/                  # Pure functions (NO side effects)
+│   ├── constants/              # Env vars, enums, storage keys
+│   ├── locales/                # i18n (en, zh, ja, ko, es, pt, ru)
+│   └── routes/                 # Route components
+├── llmdoc/                     # This documentation
+├── public/                     # Static assets
+├── vite.config.ts              # Vite config
+└── uno.config.ts               # UnoCSS config
 ```
 
-## 🚀 快速开始
+---
+
+## 🚀 Quick Commands
 
 ```bash
-# 安装依赖
-pnpm install
-
-# 开发模式
-pnpm dev
-
-# 构建生产版本
-pnpm build-production
-
-# 构建测试版本
-pnpm build-staging
-
-# 类型检查
-pnpm typecheck
-
-# 代码检查
-pnpm lint
+pnpm install               # Install deps
+pnpm dev                   # Dev server (localhost:3000)
+pnpm build                 # Production build
+pnpm typecheck             # TypeScript check
+pnpm lint                  # ESLint auto-fix
 ```
 
-## 📦 技术栈
+---
 
-### 核心依赖
+## 🧭 Navigation by Role
 
-| 包名 | 版本 | 用途 |
-|------|------|------|
-| `react` | ^19.0.0 | UI 框架 |
-| `react-router` | ^7.6.2 | 路由管理 |
-| `zustand` | ^5.0.3 | 状态管理 |
-| `i18next` | ^24.2.1 | 国际化 |
-| `zod` | ^3.24.1 | 数据验证 |
+**New to Project?**
+1. Read [`constitution.md`](./reference/constitution.md)
+2. Read [`style-hemingway.md`](./reference/style-hemingway.md)
+3. Read [`system-overview.md`](./architecture/system-overview.md)
 
-### 开发工具
+**Adding Features?**
+1. Check [`system-overview.md`](./architecture/system-overview.md) → Section 5 (Extension Points)
+2. Review [`tech-stack.md`](./reference/tech-stack.md) → Dependencies
+3. Follow [`constitution.md`](./reference/constitution.md) → Module Boundaries
 
-| 包名 | 版本 | 用途 |
-|------|------|------|
-| `vite` | ^6.3.5 | 构建工具 |
-| `typescript` | ^5.8.3 | 类型系统 |
-| `unocss` | ^66.2.0 | 原子化 CSS |
-| `eslint` | ^9.23.0 | 代码检查 |
-| `prettier` | ^3.3.3 | 代码格式化 |
+**Writing Docs?**
+1. Read [`doc-standard.md`](./guides/doc-standard.md)
+2. Use YAML frontmatter (id, type, related_ids)
+3. Type-first. Pseudocode > prose.
 
-## 📝 文档更新日志
+**Debugging Storage?**
+1. [`data-models.md`](./reference/data-models.md) → Storage Layer
+2. [`shared-utilities.md`](./reference/shared-utilities.md) → Storage API
 
-| 日期 | 变更 |
-|------|------|
-| 2026-01-07 | 完成技术债务清理，模板已纯洁化 |
-| 2026-01-07 | 更新文档反映实际项目结构 |
-| 2026-01-07 | 创建 [`technical-debt.md`](./reference/technical-debt.md) 技术债务报告 |
-| 2026-01-07 | 创建 [`constitution.md`](./reference/constitution.md) 项目宪法 |
-| 2026-01-07 | 创建 [`system-overview.md`](./architecture/system-overview.md) 系统架构 |
+**Refactoring Styles?**
+1. [`style-hemingway.md`](./reference/style-hemingway.md) → All rules
+2. [`constitution.md`](./reference/constitution.md) → Section 10 (Forbidden Patterns)
 
-## 🔗 相关链接
+---
 
-- 项目宪法: [`constitution.md`](./reference/constitution.md)
-- 系统架构: [`system-overview.md`](./architecture/system-overview.md)
-- 文档规范: [`doc-standard.md`](./guides/doc-standard.md)
-- 技术债务: [`technical-debt.md`](./reference/technical-debt.md)
+## 📦 Tech Stack
+
+| Layer | Package | Version |
+|-------|---------|---------|
+| Framework | React | 19.0.0 |
+| Router | React Router | 7.6.2 |
+| Build | Vite | 7.3.1 |
+| Language | TypeScript | 5.8.3 |
+| Styles | UnoCSS | 66.2.0 |
+| State | Zustand | 5.0.3 |
+| i18n | i18next | 25.7.3 |
+| Forms | React Hook Form + Zod | 7.54.2 + 4.3.5 |
+
+---
+
+## ⛔ Forbidden Patterns
+
+```typescript
+// 🚫 NO any type
+const data: any = {};                // ❌
+
+// 🚫 NO deep nesting (max 3)
+if (a) { if (b) { if (c) { if (d) {} } } }  // ❌
+
+// 🚫 NO Manager/Factory/Abstract suffixes
+class UserManager {}                 // ❌
+
+// 🚫 NO hardcoded config
+const API = "https://...";           // ❌
+
+// 🚫 NO fetch in components
+useEffect(() => fetch('/api'));      // ❌
+
+// 🚫 NO "what" comments
+// Loop through items               // ❌
+items.map(...)                       // ✅
+
+// 🚫 NO var keyword
+var x = 1;                           // ❌
+```
+
+See full list: [`constitution.md`](./reference/constitution.md) → Section 10
+
+---
+
+## 🔗 Related Docs
+
+- Constitution: [`constitution.md`](./reference/constitution.md)
+- Style Guide: [`style-hemingway.md`](./reference/style-hemingway.md)
+- Architecture: [`system-overview.md`](./architecture/system-overview.md)
+- Doc Standard: [`doc-standard.md`](./guides/doc-standard.md)
