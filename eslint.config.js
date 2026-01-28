@@ -10,7 +10,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config([
-  globalIgnores(['dist', '.react-router/types/+routes.ts', 'public/static/video/**']),
+  globalIgnores(['dist', '.react-router/**', 'public/static/video/**']),
   {
     extends: [
       js.configs.recommended,
@@ -29,6 +29,11 @@ export default tseslint.config([
     },
     plugins: {
       prettier: prettierPlugin,
+    },
+    settings: {
+      react: {
+        version: 'detect',
+      },
     },
     rules: {
       'prettier/prettier': 'error',

@@ -23,5 +23,12 @@
     "edit": "编辑",
     "loading": "加载中...",
     "welcome": "欢迎使用！"
+  },
+  "game": {
+    "title": "无限地牢",
+    "new_adventure": "新的冒险",
+    "continue": "继续游戏",
+    "no_saves": "暂无存档",
+    "saves_count": "{{count}} 个存档"
   }
 }

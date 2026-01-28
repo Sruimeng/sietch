@@ -1,4 +1,5 @@
-import { renderToString } from 'react-dom/server';
+import { PassThrough } from 'node:stream';
+import { renderToPipeableStream } from 'react-dom/server';
 import type { EntryContext } from 'react-router';
 import { ServerRouter } from 'react-router';
 
@@ -7,13 +8,40 @@ export default function handleRequest(
   responseStatusCode: number,
   responseHeaders: Headers,
   routerContext: EntryContext,
-) {
-  const html = renderToString(<ServerRouter context={routerContext} url={request.url} />);
+): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    let shellRendered = false;
 
-  responseHeaders.set('Content-Type', 'text/html');
+    const { pipe, abort } = renderToPipeableStream(
+      <ServerRouter context={routerContext} url={request.url} />,
+      {
+        onShellReady() {
+          shellRendered = true;
+          const body = new PassThrough();
 
-  return new Response(`<!DOCTYPE html>${html}`, {
-    headers: responseHeaders,
-    status: responseStatusCode,
+          responseHeaders.set('Content-Type', 'text/html');
+
+          resolve(
+            new Response(body as unknown as ReadableStream, {
+              headers: responseHeaders,
+              status: responseStatusCode,
+            }),
+          );
+
+          pipe(body);
+        },
+        onShellError(error: unknown) {
+          reject(error);
+        },
+        onError(error: unknown) {
+          responseStatusCode = 500;
+          if (shellRendered) {
+            console.error(error);
+          }
+        },
+      },
+    );
+
+    setTimeout(abort, 5000);
   });
 }

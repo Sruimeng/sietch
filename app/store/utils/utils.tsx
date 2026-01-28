@@ -14,10 +14,12 @@ export type Ref<T, U> = ReturnType<typeof createThisStore<T, U>>;
 
 declare global {
   interface Window {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     [symbol: symbol]: Ref<any, any>;
   }
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const create = <T extends Record<string, any>, U extends T>(
   name: string,
   store: Store<T, U>,

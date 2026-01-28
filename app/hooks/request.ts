@@ -17,6 +17,7 @@ export const useLoadingRequest = <T extends (...p: Parameters<T>) => Promise<unk
     } finally {
       setIsLoading(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 
   return { request, isLoading };

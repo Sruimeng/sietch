@@ -1,5 +1,6 @@
 import { CommonStorage } from '../constants/static/storage';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type S<T> = T extends Record<string, any> ? T | null : string | null;
 
 export const setCommonStorage = (key: CommonStorage, value: unknown) => {

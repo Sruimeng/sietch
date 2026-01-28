@@ -16,3 +16,5 @@ node_modules
 .react-router
 
 pruned
+llmdoc/guides/API/frontend-dungeon.md
+.env

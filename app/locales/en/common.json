@@ -23,5 +23,13 @@
     "edit": "Edit",
     "loading": "Loading...",
     "welcome": "Welcome to your new app!"
+  },
+  "game": {
+    "title": "Infinite Dungeon",
+    "new_adventure": "New Adventure",
+    "continue": "Continue",
+    "no_saves": "No saves yet",
+    "saves_count": "{{count}} save",
+    "saves_count_plural": "{{count}} saves"
   }
 }
