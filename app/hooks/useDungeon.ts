@@ -20,7 +20,11 @@ interface UseDungeonReturn {
   abort: () => void;
 }
 
-export function useDungeon(sessionId: string): UseDungeonReturn {
+interface UseDungeonOptions {
+  initialState?: Partial<DungeonState>;
+}
+
+export function useDungeon(sessionId: string, options: UseDungeonOptions = {}): UseDungeonReturn {
   const [state, setState] = useState<DungeonState>({
     gameState: createInitialGameState(),
     chatHistory: [],
@@ -29,6 +33,7 @@ export function useDungeon(sessionId: string): UseDungeonReturn {
     nextOptions: ['查看环境', '与公会接待员交谈', '查看任务告示板'],
     isStreaming: false,
     error: null,
+    ...options.initialState,
   });
 
   const clientRef = useRef(getDungeonClient());

@@ -6,16 +6,28 @@ import { PlayerHUD } from '@/components/game/player-hud';
 import { SystemMenu } from '@/components/game/system-menu';
 import { useDungeon } from '@/hooks/useDungeon';
 import { useSession } from '@/hooks/useSession';
+import { useSessionSync } from '@/hooks/useSessionSync';
 import type { CombatUIState, NarrativeMessage, PlayerUIState } from '@/types/game';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 
+import type { Session } from '@/types';
+
 interface GameMainProps {
   sessionId: string;
+  session: Session;
 }
 
-function GameMain({ sessionId }: GameMainProps): React.JSX.Element {
-  const { state, submitAction } = useDungeon(sessionId);
+function GameMain({ sessionId, session }: GameMainProps): React.JSX.Element {
+  const { state, submitAction } = useDungeon(sessionId, {
+    initialState: {
+      gameState: session.game_state,
+      chatHistory: session.chat_history ?? [],
+    },
+  });
+
+  useSessionSync({ sessionId, state });
+
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Keyboard shortcut for menu
@@ -181,5 +193,5 @@ export default function GameRoute(): React.JSX.Element {
     return <SessionNotFound onBack={() => navigate('/')} />;
   }
 
-  return <GameMain sessionId={sessionId} />;
+  return <GameMain sessionId={sessionId} session={session} />;
 }
